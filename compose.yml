@@ -1,0 +1,14 @@
+services:
+  web:
+    image: ghcr.io/${GHCR_OWNER:-kamiltrela}/portfolio:${IMAGE_TAG:-latest}
+    container_name: portfolio
+    restart: unless-stopped
+    networks: [web]
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+networks:
+  web:
+    external: true
