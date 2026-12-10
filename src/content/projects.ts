@@ -23,10 +23,11 @@ export const projects: Project[] = [
     slug: "status",
     title: "Uptime monitor & status page",
     tagline: "Scheduled health checks, response-time history, incidents and alerts for every app on this server.",
-    status: "planned",
+    status: "in-progress",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Docker"],
     roles: ["SRE", "Full-stack"],
     liveUrl: "https://status.kamiltrela.com",
+    repoUrl: "https://github.com/kamiltrela/uptime-monitor",
     caseStudy: {
       problem:
         "Small teams often learn their app is down from their users. I wanted a self-hosted monitor that checks every service on a schedule, keeps response-time history, and opens an incident automatically when something fails.",
@@ -34,15 +35,24 @@ export const projects: Project[] = [
         "A Node worker runs HTTP checks on a schedule and writes results to Postgres.",
         "Consecutive failures open an incident; recovery closes it and records the downtime.",
         "A public Next.js status page shows current state, 90-day uptime and incident history.",
-        "Alerts go out by email or webhook when an incident opens or closes.",
+        "Alerts go to a Slack or Discord webhook when an incident opens or closes.",
+        "Monitors are defined as code in monitors.yml and synced to the database on startup.",
       ],
       architecture: `browser ──► Next.js status page ──► Postgres
                                       ▲
             scheduler/worker ─────────┘
                  │
                  └──► HTTP checks ──► kamiltrela.com, helpdesk, logs …`,
-      lessons: [],
-      next: [],
+      lessons: [
+        "Keeping the incident rules in a pure function made the trickiest logic the easiest to test.",
+        "A partial unique index in Postgres enforces one open incident per monitor, so a race can't create duplicates.",
+        "Rounding matters on a status page: 99.995% must never display as 100%.",
+      ],
+      next: [
+        "Run checks from a second region so a server outage can't hide itself.",
+        "Add TLS certificate expiry and keyword checks.",
+        "Scheduled maintenance windows that pause alerts.",
+      ],
     },
   },
   {
