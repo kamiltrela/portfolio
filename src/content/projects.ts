@@ -130,9 +130,10 @@ browser ──► React UI ──► Fastify API (search · histogram · SSE tai
     slug: "infrastructure",
     title: "Self-hosted infrastructure",
     tagline: "How this whole site runs: Ansible, Docker, Caddy, CI/CD, and a public Grafana dashboard.",
-    status: "in-progress",
+    status: "live",
     stack: ["Ansible", "Docker Compose", "Caddy", "GitHub Actions", "Prometheus", "Grafana", "Ubuntu"],
     roles: ["DevOps", "SRE"],
+    liveUrl: "https://grafana.kamiltrela.com",
     repoUrl: "https://github.com/kamiltrela/vps-infrastructure",
     caseStudy: {
       problem:
@@ -142,7 +143,8 @@ browser ──► React UI ──► Fastify API (search · histogram · SSE tai
         "Caddy terminates TLS with automatic Let's Encrypt certificates and routes each subdomain to its container.",
         "Each app repo builds its image in GitHub Actions, pushes to GHCR, then deploys over SSH as a restricted user and runs a health check.",
         "Images are never built on the server, and every container has a memory limit to fit the 4 GB budget.",
-        "Prometheus and Grafana expose a public, read-only view of the server and apps.",
+        "Prometheus scrapes node-exporter (host), cAdvisor (containers) and Caddy (per-site requests, errors and latency). Grafana shows it on a public, read-only dashboard that is provisioned from files in the repo.",
+        "CI lints the Ansible roles, validates the Caddy config, and starts the whole monitoring stack to check that every target reports and the dashboard queries return data.",
       ],
       architecture: `git push ─► GitHub Actions ─► image ─► GHCR
                      │
@@ -153,9 +155,18 @@ Internet ─► Caddy :443 (auto TLS)
               ├─► kamiltrela.com
               ├─► status.kamiltrela.com
               ├─► helpdesk.kamiltrela.com
-              └─► logs / grafana …`,
-      lessons: [],
-      next: [],
+              ├─► logs.kamiltrela.com
+              └─► grafana.kamiltrela.com
+
+node-exporter ─┐
+cAdvisor ──────┼─► Prometheus ─► Grafana
+Caddy metrics ─┘`,
+      lessons: [
+        "Cloudflare's proxy in front of Caddy caused a redirect loop, because Cloudflare spoke HTTP to the origin and Caddy redirected it to HTTPS. App subdomains are now DNS-only.",
+        "Directories created by hand on the server need the deploy user as owner, or the next automated deploy fails.",
+        "Caddy labels site traffic with the outermost route handler, not reverse_proxy. Running the stack in CI caught this before the dashboard went live with empty panels.",
+      ],
+      next: ["Alerting from Prometheus to email for disk, memory and failed health checks."],
     },
   },
 ];
