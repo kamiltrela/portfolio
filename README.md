@@ -46,3 +46,12 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, which does four things:
 The container is called `portfolio` and joins the shared `web` network, so Caddy reaches it at `portfolio:3000`.
 
 The deploy needs the repo secrets `VPS_HOST`, `VPS_SSH_KEY` and `VPS_KNOWN_HOSTS`, plus the variables `DEPLOY_ENABLED=true` and `HEALTHCHECK_URL`.
+
+## Part of kamiltrela.com
+
+Every project runs on one self-managed VPS. The others:
+
+- **Uptime monitor**: [status.kamiltrela.com](https://status.kamiltrela.com) · [source](https://github.com/kamiltrela/uptime-monitor)
+- **Helpdesk**: [helpdesk.kamiltrela.com](https://helpdesk.kamiltrela.com) · [source](https://github.com/kamiltrela/helpdesk)
+- **Log explorer**: [logs.kamiltrela.com](https://logs.kamiltrela.com) · [source](https://github.com/kamiltrela/log-explorer)
+- **Infrastructure and Grafana**: [grafana.kamiltrela.com](https://grafana.kamiltrela.com) · [source](https://github.com/kamiltrela/vps-infrastructure)
