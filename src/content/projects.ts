@@ -93,7 +93,7 @@ export const projects: Project[] = [
     slug: "logs",
     title: "Log explorer",
     tagline: "Collects logs from the other apps and makes them searchable, filterable and chartable.",
-    status: "in-progress",
+    status: "live",
     stack: ["TypeScript", "Node.js", "Fastify", "SQLite FTS5", "React", "Vite", "Docker"],
     roles: ["SRE", "Backend", "Application support"],
     liveUrl: "https://logs.kamiltrela.com",
