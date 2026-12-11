@@ -4,7 +4,7 @@ export const site = {
   role: "Application support · Full-stack · Infrastructure",
   location: "Mississauga, ON",
   intro:
-    "I spent three and a half years in AppOps at First National Financial diagnosing production issues across Azure, SQL Server, Stripe and Mailgun. Now I build and run the whole stack myself: React and Angular front ends, .NET and Node APIs, and the Linux server, CI/CD pipeline and monitoring behind them.",
+    "I spent three and a half years in AppOps diagnosing production issues across Azure, SQL Server, Stripe and Mailgun. Now I build and run the whole stack myself: React and Angular front ends, .NET and Node APIs, and the Linux server, CI/CD pipeline and monitoring behind them.",
   lookingFor: ["Full-stack", "Backend", "SRE", "DevOps", "Application support"],
   links: {
     github: "https://github.com/kamiltrela",
