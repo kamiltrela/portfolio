@@ -23,7 +23,7 @@ export const projects: Project[] = [
     slug: "status",
     title: "Uptime monitor & status page",
     tagline: "Scheduled health checks, response-time history, incidents and alerts for every app on this server.",
-    status: "in-progress",
+    status: "live",
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Docker"],
     roles: ["SRE", "Full-stack"],
     liveUrl: "https://status.kamiltrela.com",
