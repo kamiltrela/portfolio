@@ -59,25 +59,34 @@ export const projects: Project[] = [
     slug: "helpdesk",
     title: "Helpdesk ticketing system",
     tagline: "Ticket queues, roles, SLA timers and a full audit log for a support team.",
-    status: "planned",
+    status: "in-progress",
     stack: ["C#", "ASP.NET Core", "Angular", "SQLite", "EF Core", "Docker"],
     roles: ["Application support", "Backend", "Full-stack"],
     liveUrl: "https://helpdesk.kamiltrela.com",
+    repoUrl: "https://github.com/kamiltrela/helpdesk",
     caseStudy: {
       problem:
-        "Support teams need to see what's urgent, who owns it, and whether it's about to breach its SLA. This is a focused ticketing tool built around those three questions.",
+        "I spent three and a half years working tickets in Zendesk, Intercom and Jira. Support teams need to see what's urgent, who owns it, and whether it's about to breach its SLA. This is a focused ticketing tool built around those three questions.",
       approach: [
-        "ASP.NET Core Web API with EF Core on SQLite, with migrations checked into the repo.",
-        "Role-based access for requesters, agents and admins.",
-        "SLA timers per priority, with breached and at-risk queues.",
-        "Every change to a ticket is written to an append-only audit log.",
-        "Angular front end with a one-click demo login for each role.",
+        "ASP.NET Core 10 minimal API with EF Core on SQLite and code-first migrations.",
+        "Cookie auth with role policies: requesters see only their own tickets, agents work the queues and leave internal notes, admins manage roles.",
+        "First-response and resolution targets per priority, with at-risk and breached queues. The clock pauses while a ticket waits on the customer.",
+        "Every change goes through one service that writes an append-only audit entry in the same transaction.",
+        "Angular 22 front end with signals and lazy routes, and a one-click demo login for each role.",
       ],
       architecture: `browser ──► Angular SPA ──► ASP.NET Core API ──► SQLite (volume)
                                         │
                                         └──► audit log`,
-      lessons: [],
-      next: [],
+      lessons: [
+        "Taking 'now' as a parameter made the SLA rules trivial to test, including pauses and priority changes.",
+        "Returning 404 rather than 403 for other people's tickets stops ticket IDs being probed.",
+        "SQLite in a Docker volume is plenty for one team on one server, and EF Core keeps Postgres an easy switch.",
+      ],
+      next: [
+        "Business-hours SLA calendars and holidays.",
+        "Email in and out, so customers can reply without logging in.",
+        "Canned responses and a small knowledge base.",
+      ],
     },
   },
   {
