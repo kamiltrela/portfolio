@@ -9,6 +9,8 @@ export type Project = {
   roles: string[]; // which target roles this project speaks to
   liveUrl?: string;
   repoUrl?: string;
+  // Screenshot in public/, shown at the top of the case study.
+  image?: { src: string; alt: string; width: number; height: number };
   caseStudy: {
     problem: string;
     approach: string[];
@@ -28,6 +30,7 @@ export const projects: Project[] = [
     roles: ["SRE", "Full-stack"],
     liveUrl: "https://status.kamiltrela.com",
     repoUrl: "https://github.com/kamiltrela/uptime-monitor",
+    image: { src: "/projects/status.webp", alt: "Status page showing each service as operational with 90-day uptime bars", width: 1100, height: 800 },
     caseStudy: {
       problem:
         "Small teams often learn their app is down from their users. I wanted a self-hosted monitor that checks every service on a schedule, keeps response-time history, and opens an incident automatically when something fails.",
@@ -64,6 +67,7 @@ export const projects: Project[] = [
     roles: ["Application support", "Backend", "Full-stack"],
     liveUrl: "https://helpdesk.kamiltrela.com",
     repoUrl: "https://github.com/kamiltrela/helpdesk",
+    image: { src: "/projects/helpdesk.webp", alt: "Helpdesk ticket queue with priorities, SLA timers and assignees", width: 1200, height: 806 },
     caseStudy: {
       problem:
         "I spent three and a half years working tickets in Zendesk, Intercom and Jira. Support teams need to see what's urgent, who owns it, and whether it's about to breach its SLA. This is a focused ticketing tool built around those three questions.",
@@ -98,6 +102,7 @@ export const projects: Project[] = [
     roles: ["SRE", "Backend", "Application support"],
     liveUrl: "https://logs.kamiltrela.com",
     repoUrl: "https://github.com/kamiltrela/log-explorer",
+    image: { src: "/projects/logs.webp", alt: "Log explorer with a volume histogram, service filters and colour-coded log lines", width: 1200, height: 844 },
     caseStudy: {
       problem:
         "When something breaks, the first question is what the logs say. This app ingests structured logs from every service on the server so they can be searched and charted in one place.",

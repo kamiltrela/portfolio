@@ -15,7 +15,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.title, description: project.tagline };
+  return {
+    title: project.title,
+    description: project.tagline,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      title: project.title,
+      description: project.tagline,
+      url: `/projects/${project.slug}`,
+      type: "article",
+    },
+  };
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -70,6 +80,18 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </div>
       </header>
+
+      {project.image && (
+        // Pre-sized WebP in public/, so the image optimizer isn't needed.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={project.image.src}
+          alt={project.image.alt}
+          width={project.image.width}
+          height={project.image.height}
+          className="mt-10 h-auto w-full rounded border border-line"
+        />
+      )}
 
       <Section title="The problem">
         <p>{caseStudy.problem}</p>
