@@ -59,7 +59,7 @@ export const projects: Project[] = [
     slug: "helpdesk",
     title: "Helpdesk ticketing system",
     tagline: "Ticket queues, roles, SLA timers and a full audit log for a support team.",
-    status: "in-progress",
+    status: "live",
     stack: ["C#", "ASP.NET Core", "Angular", "SQLite", "EF Core", "Docker"],
     roles: ["Application support", "Backend", "Full-stack"],
     liveUrl: "https://helpdesk.kamiltrela.com",
