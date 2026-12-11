@@ -93,24 +93,37 @@ export const projects: Project[] = [
     slug: "logs",
     title: "Log explorer",
     tagline: "Collects logs from the other apps and makes them searchable, filterable and chartable.",
-    status: "planned",
-    stack: ["TypeScript", "Node.js", "React", "Docker"],
+    status: "in-progress",
+    stack: ["TypeScript", "Node.js", "Fastify", "SQLite FTS5", "React", "Vite", "Docker"],
     roles: ["SRE", "Backend", "Application support"],
     liveUrl: "https://logs.kamiltrela.com",
+    repoUrl: "https://github.com/kamiltrela/log-explorer",
     caseStudy: {
       problem:
         "When something breaks, the first question is what the logs say. This app ingests structured logs from every service on the server so they can be searched and charted in one place.",
       approach: [
-        "An ingest endpoint accepts JSON log lines from each service.",
-        "Logs are indexed by service, level and time for fast filtering.",
-        "A React UI offers search, live tail and error-rate charts.",
-        "Retention is capped so it stays inside the server's memory budget.",
+        "A collector tails every container's Docker log file from a read-only mount, so no app needed changing.",
+        "Parsers for Caddy access logs, .NET JSON logs and the worker's JSON; anything else is treated as text with a guessed level.",
+        "Client IPs are masked and headers dropped before storage, because the explorer is public.",
+        "SQLite with an FTS5 full-text index; 7-day retention and a row cap keep it inside 256 MB.",
+        "A React UI with search, a clickable error-rate histogram and live tail over Server-Sent Events.",
       ],
-      architecture: `apps ──► ingest API ──► storage
-                          ▲
-browser ──► React UI ─────┘`,
-      lessons: [],
-      next: [],
+      architecture: `containers ──► Docker json-file logs (read-only mount)
+                    │  every 2s, from saved offset
+                    ▼
+            parse ─► redact ─► SQLite + FTS5
+                                   │
+browser ──► React UI ──► Fastify API (search · histogram · SSE tail)`,
+      lessons: [
+        "Saving the file offset in the same transaction as the lines makes restarts safe: nothing is lost or duplicated.",
+        "Row ids aren't time order when several sources are read in turn, so paging uses a (timestamp, id) cursor.",
+        "Reading Docker's log files read-only avoids mounting the Docker socket, which would grant root on the host.",
+      ],
+      next: [
+        "Alert rules, such as more than 10 errors from one service in 5 minutes, feeding the status page.",
+        "Saved searches and a shareable permalink per log line.",
+        "Parse multi-line stack traces into a single event.",
+      ],
     },
   },
   {
